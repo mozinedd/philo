@@ -1,0 +1,21 @@
+// fill the config with the data 
+mutex_init(print)
+mutex_init(die)
+// allocat forks
+whiel (i < num)
+{
+	mutex_init(forks + i);
+	mutex_init(&forks[i]);
+	i++;
+}
+// allocate to the struct's philos ex: t_philo *philo = malloc(sizeof(t_philo) * 5);
+
+while (num)
+{
+	crete thread (philo->thread);
+	if {
+		
+		pthread_join()
+	}
+}
+
