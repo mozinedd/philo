@@ -6,7 +6,7 @@
 /*   By: mozinedd <mozinedd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 16:30:57 by mozinedd          #+#    #+#             */
-/*   Updated: 2025/08/06 20:34:36 by mozinedd         ###   ########.fr       */
+/*   Updated: 2025/08/06 22:31:54 by mozinedd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ long	current_time()
 
 	if (gettimeofday(&val, NULL) == -1)
 		return(perror("error in getime of day"), 1);
-	return ((val.tv_sec * 1000) + (val.tv_usec / 1000));
+	return (((val.tv_sec * 1000) + (val.tv_usec / 1000)));
 }
 
 int	is_simulation_running(t_philo_config *conf)
@@ -32,8 +32,8 @@ int	is_simulation_running(t_philo_config *conf)
 
 int	ft_usleep(int number_of_ms, t_philo_config *conf) // 60 ms
 {
-	int curr_times = current_time(); /// 10 ms
-	while ((current_time() - curr_times) < number_of_ms)
+	long start = current_time(); /// 10 ms
+	while ((current_time() - start) < number_of_ms)
 	{
 		if (!is_simulation_running(conf))
 			return (0);

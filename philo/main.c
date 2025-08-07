@@ -6,7 +6,7 @@
 /*   By: mozinedd <mozinedd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 17:22:52 by mozinedd          #+#    #+#             */
-/*   Updated: 2025/08/06 20:30:06 by mozinedd         ###   ########.fr       */
+/*   Updated: 2025/08/06 20:57:34 by mozinedd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,12 +62,11 @@ int main(int ac, char **av)
 	philo_config->time_to_die =  ft_atoi(av[2]);
 	philo_config->time_to_eat =  ft_atoi(av[3]);
 	philo_config->time_to_sleep =  ft_atoi(av[4]);
+	philo_config->num_of_mult = -1;
 	if (ac == 6)
 		philo_config->num_of_mult =  ft_atoi(av[5]);
-	else
-		philo_config->num_of_mult = -1;
 	philo_config->sumulation_running = 1;
-	// philo_config->start_time = current_time();
+	philo_config->start_time = current_time();
 	philo_config->forks = malloc(sizeof(pthread_mutex_t) * philo_config->num_philo);
 	if (!philo_config->forks)
 	{
@@ -132,7 +131,6 @@ int main(int ac, char **av)
 		philo->time_last_mul = current_time();
 		philo->right_fork = philo_config->forks + j;
 		philo->left_fork = philo_config->forks + ((j + 1) % philo_config->num_philo);
-		philo_config->start_time = current_time();
 		if (pthread_create(&philo->thread, NULL, philo_routine, philo) != 0)
 		{
 			printf("am over here : thread faieler\n");
@@ -144,7 +142,7 @@ int main(int ac, char **av)
 			pthread_mutex_destroy(&philo_config->die_mtx);
 			pthread_mutex_destroy(&philo_config->print_mtx);
 			int k = 0 ; 
-			while (k < philo_config->num_of_mult)
+			while (k < philo_config->num_philo)
 			{
 				pthread_mutex_destroy(philo_config->forks + k);
 				k++;
@@ -179,7 +177,7 @@ int main(int ac, char **av)
 		pthread_mutex_destroy(&philo_config->die_mtx);
 		pthread_mutex_destroy(&philo_config->print_mtx);
 		int k = 0 ; 
-		while (k < philo_config->num_of_mult)
+		while (k < philo_config->num_philo)
 		{
 			pthread_mutex_destroy(philo_config->forks + k);
 			k++;

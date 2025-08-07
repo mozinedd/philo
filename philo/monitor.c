@@ -6,7 +6,7 @@
 /*   By: mozinedd <mozinedd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 18:24:39 by mozinedd          #+#    #+#             */
-/*   Updated: 2025/08/06 20:25:52 by mozinedd         ###   ########.fr       */
+/*   Updated: 2025/08/06 22:40:29 by mozinedd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,30 +18,33 @@ void *monitor(void *arg)
 	conf = (t_philo_config *)arg;
 	t_philo *philo;
 	int i;
-	int number_mult_for_etch_philo;
+	int nb_philos_ate;
 
 	/// currrent_time - last_time_eat > time_to_die
 	/// mules_eatch : mini_meals
 
 	while (is_simulation_running(conf))
 	{
-		number_mult_for_etch_philo = 0;
+		nb_philos_ate = 0;
 		i = 0;
 		while (i < conf->num_philo)
 		{
 			philo = conf->philosophers + i;
-			if ((current_time() - philo->time_last_mul) > conf->time_to_die)
+			pthread_mutex_lock(&philo->philo_config->die_mtx);
+			long diff = current_time() - philo->time_last_mul;
+			pthread_mutex_unlock(&philo->philo_config->die_mtx);
+			if (diff > conf->time_to_die)
 			{
 				special_print(philo, "died");
 				break;
 			}
 			pthread_mutex_lock(&conf->die_mtx);
 			if (conf->num_of_mult != -1 && philo->mules_eaten >= conf->num_of_mult)
-				number_mult_for_etch_philo++;
+				nb_philos_ate++;
 			pthread_mutex_unlock(&conf->die_mtx);
 			i++;
 		}
-		if (number_mult_for_etch_philo >= conf->num_of_mult)
+		if (nb_philos_ate == conf->num_philo)
 		{
 			pthread_mutex_lock(&conf->die_mtx);
 			conf->sumulation_running = 0;
