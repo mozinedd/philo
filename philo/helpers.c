@@ -6,33 +6,36 @@
 /*   By: mozinedd <mozinedd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 16:30:57 by mozinedd          #+#    #+#             */
-/*   Updated: 2025/08/06 22:31:54 by mozinedd         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:35:48 by mozinedd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-long	current_time()
+long	current_time(void)
 {
 	struct timeval	val;
 
 	if (gettimeofday(&val, NULL) == -1)
-		return(perror("error in getime of day"), 1);
+		return (perror("error in getime of day"), 1);
 	return (((val.tv_sec * 1000) + (val.tv_usec / 1000)));
 }
 
 int	is_simulation_running(t_philo_config *conf)
 {
 	int	result;
+
 	pthread_mutex_lock(&conf->die_mtx);
-	result = conf->sumulation_running; // 1 sumilation still running : 0 sumilation ended
+	result = conf->sumulation_running;
 	pthread_mutex_unlock(&conf->die_mtx);
-	return result;
+	return (result);
 }
 
-int	ft_usleep(int number_of_ms, t_philo_config *conf) // 60 ms
+int	ft_usleep(int number_of_ms, t_philo_config *conf)
 {
-	long start = current_time(); /// 10 ms
+	long	start;
+
+	start = current_time();
 	while ((current_time() - start) < number_of_ms)
 	{
 		if (!is_simulation_running(conf))
@@ -42,22 +45,25 @@ int	ft_usleep(int number_of_ms, t_philo_config *conf) // 60 ms
 	return (0);
 }
 
-void special_print(t_philo *philo, const char* my_msg)
+void	special_print(t_philo *philo, const char *my_msg)
 {
 	if (!is_simulation_running(philo->philo_config))
 		return ;
 	pthread_mutex_lock(&philo->philo_config->print_mtx);
 	if (ft_strcmp(my_msg, "died") == 0)
 	{
-		printf("%ld %d %s\n", (current_time() - philo->philo_config->start_time), philo->id_philo, my_msg);
+		printf("%ld %d %s\n",
+			(current_time() - philo->philo_config->start_time),
+			philo->id_philo, my_msg);
 		pthread_mutex_lock(&philo->philo_config->die_mtx);
 		philo->philo_config->sumulation_running = 0;
 		pthread_mutex_unlock(&philo->philo_config->die_mtx);
 		pthread_mutex_unlock(&philo->philo_config->print_mtx);
 		return ;
 	}
-	/// still  need some philo->philo_configiguration
 	if (is_simulation_running(philo->philo_config))
-		printf("%ld %d %s\n", (current_time() - philo->philo_config->start_time), philo->id_philo, my_msg);
+		printf("%ld %d %s\n",
+			(current_time() - philo->philo_config->start_time),
+			philo->id_philo, my_msg);
 	pthread_mutex_unlock(&philo->philo_config->print_mtx);
 }

@@ -1,7 +1,7 @@
 NAME = philo
 
 CC =	cc
-CFLAGS = -Wall -Wextra -Werror -Iincludes #-g3 -fsanitize=thread
+CFLAGS = -Wall -Wextra -Werror -Iincludes 
 
 SOURCE = pars.c main.c ft_strcmp.c helpers.c monitor.c philo_routine.c
 OBJS=$(SOURCE:.c=.o)

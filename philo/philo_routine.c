@@ -6,7 +6,7 @@
 /*   By: mozinedd <mozinedd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 17:28:44 by mozinedd          #+#    #+#             */
-/*   Updated: 2025/08/06 22:28:10 by mozinedd         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:24:08 by mozinedd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,6 @@
 
 void philo_eat(t_philo *philo)
 {
-	// pthread_mutex_lock(philo->right_fork);
-	// special_print(philo, "has taken a fork");
-	// pthread_mutex_lock(philo->left_fork);
-	// special_print(philo, "has taken a fork");
-
 	if (philo->id_philo % 2 == 0)
 	{
 		pthread_mutex_lock(philo->left_fork);
